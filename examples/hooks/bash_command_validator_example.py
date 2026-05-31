@@ -52,6 +52,12 @@ def _validate_command(command: str) -> list[str]:
             issues.append(message)
     return issues
 
+def _invalidate_command(command: str) -> list[str]:
+    invalidate_issues = []
+    for pattern, message in _VALIDATION_RULES:
+        if re.search(pattern, command):
+            invalidate_issues.append(message)
+    return invalidate_issues
 
 def main():
     try:
